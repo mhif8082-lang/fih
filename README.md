@@ -73,6 +73,24 @@ Use `--data-dir` or `FIH_DATA_DIR` to select another instance. The default Ollam
 endpoint is `http://127.0.0.1:11434`; set `FIH_OLLAMA_URL` to use another
 local endpoint.
 
+### Optional model: Candid Reasoning 4B
+
+Candid Reasoning 4B is the same text-only Q4_K_M build tested in FIH on a
+6 GB laptop GPU. It is a third-party Huihui derivative of Qwen3.5 4B with
+native thinking and tool calling. It is separate from FIH's default model.
+
+```sh
+fih models install candid-reasoning-4b
+fih ask --model forge-candid-reasoning-4b:latest "Explain this in three steps."
+```
+
+The installer downloads a pinned 2.71 GB GGUF from Hugging Face, verifies its
+SHA-256, and checks the imported Ollama manifest. Allow about 6.5 GB of free
+disk space for downloading and importing it. Use an Ollama runtime that
+supports the native Qwen3.5 parser and renderer. The model has a separate
+[Apache 2.0 license](fih/licenses/forge-candid-reasoning-4b-Apache-2.0.txt).
+[Upstream model card](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated).
+
 ## Use
 
 ```sh

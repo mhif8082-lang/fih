@@ -1054,6 +1054,65 @@
         "benchmark": "fih 7-task suite 5/7; agent bug-fix pass in 629 s; 13.5 tokens/s on RTX 3050 6GB",
         "measured_artifact_digest": "f586c02fdecdf151b656207c339aa003997345774a41768bac1fd6d2fb85913b"
       }
+    },
+    {
+      "id": "candid-reasoning-4b",
+      "name": "forge-candid-reasoning-4b:latest",
+      "status": "installed_measured",
+      "recommended_alias": "forge-candid-reasoning-4b:latest",
+      "selectable_alias": "forge-candid-reasoning-4b:latest",
+      "recommended_alias_verified_installed": true,
+      "upstream": {
+        "repo": "huihui-ai/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated",
+        "revision": "794528f9c51127730c7cf8bcfda63164581ae722",
+        "license": "apache-2.0",
+        "url": "https://huggingface.co/huihui-ai/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated",
+        "license_url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE"
+      },
+      "quantized_artifact": {
+        "repo": "mradermacher/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated-GGUF",
+        "revision": "4cb08e89464d9789205c08b7db4108bacb0d771b",
+        "filename": "Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated.Q4_K_M.gguf",
+        "size_bytes": 2708801536,
+        "sha256": "b285e4d65bc55ec4cb9f984bbf0bc7c58f0e3fb40789a792677c1ea8b318d7af",
+        "url": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated-GGUF/resolve/4cb08e89464d9789205c08b7db4108bacb0d771b/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated.Q4_K_M.gguf"
+      },
+      "import_config": {
+        "renderer": "qwen3.5",
+        "parser": "qwen3.5",
+        "parameters": {
+          "temperature": 0.25,
+          "num_ctx": 4096,
+          "top_p": 0.95
+        },
+        "license_file": "forge-candid-reasoning-4b-Apache-2.0.txt"
+      },
+      "installed_variants": [
+        {
+          "digest": "4df37ad7928b5a3cb43d3340f092d2f8886150e23698682373a96f8bd684e905",
+          "names": [
+            "forge-candid-reasoning-4b:latest"
+          ],
+          "size_bytes": 2708813286,
+          "format": "gguf",
+          "quantization": "Q4_K_M",
+          "preferred": true,
+          "capabilities_reported": [
+            "completion",
+            "tools",
+            "thinking"
+          ]
+        }
+      ],
+      "selection_rationale": "Optional text-only Qwen3.5 derivative with native reasoning and tool calling. Default routing is unchanged.",
+      "limitations": [
+        "No universal obedience or correctness claim",
+        "Publisher distillation/training claims have not been independently verified",
+        "Default routing unchanged until local evaluation"
+      ],
+      "source_provenance": {
+        "quantizer_card": "https://huggingface.co/mradermacher/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated-GGUF/blob/4cb08e89464d9789205c08b7db4108bacb0d771b/README.md"
+      }
     }
   ],
   "inventory_updated_on": "2026-10-21",
