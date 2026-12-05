@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="fih is your private, local AI workspace.">
+  <title>fih · Local intelligence</title>
+  <link rel="icon" href="/static/fih.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/motion.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#chat" aria-label="fih home">
+        <svg class="brand-mark" viewBox="0 0 36 40" aria-hidden="true"><path d="M4 7 18 0l14 7v9L18 23 4 16Z" fill="currentColor"/><path d="m4 22 14 7 14-7v8l-14 8L4 30Z" fill="currentColor" opacity=".45"/><path d="m11 10 7-3 7 3-7 4Z" fill="#0a0a0b"/></svg>
+        <span>fih<small>Local intelligence</small></span>
+      </a>
+      <button class="new-chat" id="new-chat"><span aria-hidden="true">＋</span> New conversation <kbd>⌘ K</kbd></button>
+      <nav id="navigation"></nav>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title"><span>Conversations</span><span id="conversation-count" class="subtle"></span></div>
+      <div id="conversation-list" class="conversation-list"></div>
+      <div class="sidebar-bottom">
+        <span class="status-dot" id="runtime-dot"></span>
+        <div><strong id="runtime-label">Connecting to runtime</strong><small id="runtime-version">Everything stays on this device</small></div>
+        <button class="icon-button" id="sidebar-settings" title="Settings" aria-label="Settings"></button>
+      </div>
+    </aside>
+    <main class="workspace" id="workspace" tabindex="-1">
+      <header class="topbar">
+        <div class="title-group"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Toggle navigation"></button><span class="breadcrumb">Workspace</span><span class="breadcrumb-slash">/</span><h1 id="view-title">Conversation</h1></div>
+        <div class="topbar-actions"><span class="local-badge" id="connection-label"><span class="status-dot"></span> Local workspace</span><button class="icon-button" id="inspector-toggle" title="Toggle resource monitor" aria-label="Toggle resource monitor"></button></div>
+      </header>
+      <div id="connection-error" class="connection-error" hidden role="status"></div>
+      <div id="onboarding" hidden></div>
+      <div id="view"></div>
+    </main>
+    <aside class="inspector" id="inspector" aria-label="Resource monitor">
+      <div class="inspector-title"><h2>System monitor</h2><span class="live-label"><span class="status-dot"></span> Live</span></div>
+      <div class="hardware-identity" id="hardware-identity"><span class="subtle">Detecting your hardware…</span></div>
+      <div id="resource-meters" class="resource-meters"></div>
+      <div class="inspector-block"><div class="block-heading"><h3>Performance profile</h3><span id="profile-indicator" class="small-tag">Balanced</span></div><div id="profile-control" class="profile-control"></div><p class="microcopy" id="profile-description">Resource limits follow your selected profile.</p></div>
+      <div class="inspector-block"><div class="block-heading"><h3>Inference</h3><span id="inference-state" class="small-tag">Idle</span></div><div id="inference-details"></div></div>
+      <div class="inspector-block"><div class="block-heading"><h3>Queue</h3><button class="text-button" id="show-jobs">View all</button></div><div id="inspector-jobs"></div></div>
+      <div class="privacy-note" id="privacy-note"></div>
+      <div class="inspector-footer"><span class="forge-dot"></span> Built to run on your terms.</div>
+    </aside>
+  </div>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-button" id="modal-close" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
+</body>
+</html>

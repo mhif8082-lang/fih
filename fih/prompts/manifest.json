@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "pack_version": "1.2.0",
+  "source": "User-supplied FORGE RUNTIME INTELLIGENCE AND AGENT SYSTEM-PROMPT PACK",
+  "received_date": "2026-10-23",
+  "format": "User-supplied prompt pack; application name changed from FORGE to fih at user request. v1 originals and manifest-v1.json retained.",
+  "assets": [
+    {
+      "id": "AGENT_OPERATIONS",
+      "path": "v2/AGENT_OPERATIONS.txt",
+      "kind": "operations",
+      "sha256": "c07e37a998693919b960a370deeb376c029484a93883105966f6918c9b0e2bbb",
+      "bytes": 1841,
+      "version": "1.1.0",
+      "previous_sha256": "c07e37a998693919b960a370deeb376c029484a93883105966f6918c9b0e2bbb"
+    },
+    {
+      "id": "ALGORITHMS_AND_SOFTWARE",
+      "path": "v2/ALGORITHMS_AND_SOFTWARE.txt",
+      "kind": "domain",
+      "sha256": "3a1a5f987fe382669b5d3e4b0218f96da5465ec256902233e9d284a40a342d16",
+      "bytes": 1935,
+      "version": "1.1.0",
+      "previous_sha256": "3a1a5f987fe382669b5d3e4b0218f96da5465ec256902233e9d284a40a342d16"
+    },
+    {
+      "id": "CORE_SHORT",
+      "path": "v2/CORE_SHORT.txt",
+      "kind": "core",
+      "sha256": "616f1fbc4ac1067099c11be6a95805a1ebcdeb004f28c144f15c44a4c8e416d0",
+      "bytes": 1299,
+      "version": "1.1.0",
+      "previous_sha256": "96e48449219aef399a81b33ca8b0fa0a75af4b1c9ddf22d6ba5164c79ceab33f"
+    },
+    {
+      "id": "CORE_STANDARD",
+      "path": "v2/CORE_STANDARD.txt",
+      "kind": "core",
+      "sha256": "64171cad2221b4adb71cea7ada3299c4dbfb5cb4957c5adc192cd3618ba71779",
+      "bytes": 2776,
+      "version": "1.1.0",
+      "previous_sha256": "fe2479f72ff41e513c9d17547e8994e4a803bd824c6b6b6001163948a8e14fcd"
+    },
+    {
+      "id": "FINANCE_AND_QUANTITATIVE_RESEARCH",
+      "path": "v2/FINANCE_AND_QUANTITATIVE_RESEARCH.txt",
+      "kind": "domain",
+      "sha256": "e7299721d88ee7cf396ca30b96f72d1727b4a55c14b96b0a59e649a056e41c57",
+      "bytes": 2886,
+      "version": "1.1.0",
+      "previous_sha256": "e7299721d88ee7cf396ca30b96f72d1727b4a55c14b96b0a59e649a056e41c57"
+    },
+    {
+      "id": "GENERAL_DESIGN_AND_SYNTHESIS",
+      "path": "v2/GENERAL_DESIGN_AND_SYNTHESIS.txt",
+      "kind": "domain",
+      "sha256": "46c39338633f3c1f8b4de35a025704aafa9c88f832e1db58c29855c1c8b7738c",
+      "bytes": 1236,
+      "version": "1.1.0",
+      "previous_sha256": "46c39338633f3c1f8b4de35a025704aafa9c88f832e1db58c29855c1c8b7738c"
+    },
+    {
+      "id": "MACHINE_LEARNING_AND_STATISTICS",
+      "path": "v2/MACHINE_LEARNING_AND_STATISTICS.txt",
+      "kind": "domain",
+      "sha256": "d9dc6e92c1a75e3c0a131a6fc085dc6d95f9de767eb21edce5fbc18e33a6df45",
+      "bytes": 2374,
+      "version": "1.1.0",
+      "previous_sha256": "d9dc6e92c1a75e3c0a131a6fc085dc6d95f9de767eb21edce5fbc18e33a6df45"
+    },
+    {
+      "id": "MATHEMATICS",
+      "path": "v2/MATHEMATICS.txt",
+      "kind": "domain",
+      "sha256": "ccb202299fda3038de492a662e78a4fbb3d6f7255cebfc2d940aa2713e0aa034",
+      "bytes": 1960,
+      "version": "1.1.0",
+      "previous_sha256": "ccb202299fda3038de492a662e78a4fbb3d6f7255cebfc2d940aa2713e0aa034"
+    },
+    {
+      "id": "RESEARCH_AND_EVIDENCE",
+      "path": "v2/RESEARCH_AND_EVIDENCE.txt",
+      "kind": "domain",
+      "sha256": "abdc196a7347f7ded43c935990824074920265ea69bcd69198fc1932fb73c3ef",
+      "bytes": 1561,
+      "version": "1.1.0",
+      "previous_sha256": "abdc196a7347f7ded43c935990824074920265ea69bcd69198fc1932fb73c3ef"
+    },
+    {
+      "id": "CYBERSECURITY_REVIEW",
+      "path": "v2/CYBERSECURITY_REVIEW.txt",
+      "kind": "domain",
+      "version": "1.0.0",
+      "source": "fih application extension requested by user; defensive evidence and verification workflow",
+      "sha256": "4667a5a6b219db68d7e2828c0207bfd739dfd9f68f07a889291fe535e296ea7c",
+      "bytes": 1662
+    }
+  ],
+  "renamed_date": "2026-10-24",
+  "extension_evaluation": {
+    "CYBERSECURITY_REVIEW": {
+      "status": "experimental-opt-in",
+      "evidence": "docs/forge/evidence/security-prompt-evaluation.json",
+      "finding": "No improvement on initial held-out classifications; not included by default in security command."
+    }
+  }
+}

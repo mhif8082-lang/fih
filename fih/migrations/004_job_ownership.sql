@@ -1,0 +1,17 @@
+ALTER TABLE jobs ADD COLUMN run_id TEXT;
+ALTER TABLE jobs ADD COLUMN conversation_id INTEGER REFERENCES conversations(id) ON DELETE SET NULL;
+ALTER TABLE jobs ADD COLUMN owner_token TEXT;
+ALTER TABLE jobs ADD COLUMN lease_until REAL;
+ALTER TABLE jobs ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE jobs ADD COLUMN max_attempts INTEGER NOT NULL DEFAULT 1 CHECK(max_attempts BETWEEN 1 AND 3);
+ALTER TABLE jobs ADD COLUMN cancel_requested INTEGER NOT NULL DEFAULT 0 CHECK(cancel_requested IN (0,1));
+ALTER TABLE jobs ADD COLUMN started_at TEXT;
+ALTER TABLE jobs ADD COLUMN finished_at TEXT;
+ALTER TABLE jobs ADD COLUMN state_json TEXT NOT NULL DEFAULT '{}';
+ALTER TABLE jobs ADD COLUMN side_effect_state TEXT NOT NULL DEFAULT 'none' CHECK(side_effect_state IN ('none','pending','committed','unknown'));
+CREATE UNIQUE INDEX jobs_run_identity ON jobs(run_id) WHERE run_id IS NOT NULL;
+CREATE UNIQUE INDEX jobs_active_conversation ON jobs(conversation_id) WHERE kind='agent' AND status IN ('queued','running','waiting_for_input') AND conversation_id IS NOT NULL;
+CREATE INDEX jobs_queue ON jobs(status,kind,created_at);
+ALTER TABLE tool_calls ADD COLUMN job_id INTEGER REFERENCES jobs(id) ON DELETE SET NULL;
+ALTER TABLE tool_calls ADD COLUMN call_uid TEXT;
+CREATE UNIQUE INDEX tool_calls_run_identity ON tool_calls(job_id,call_uid) WHERE call_uid IS NOT NULL AND job_id IS NOT NULL;

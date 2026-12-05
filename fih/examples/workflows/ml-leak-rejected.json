@@ -1,0 +1,27 @@
+{
+  "dataset": "ml-leaked.csv",
+  "task": "regression",
+  "target": "y",
+  "features": [
+    "x",
+    "z"
+  ],
+  "row_id": "row",
+  "split": "chronological",
+  "timestamp": "decision_time",
+  "seed": 13,
+  "alphas": [
+    0.001,
+    1.0
+  ],
+  "feature_availability": {
+    "x": "at_prediction",
+    "z": "at_prediction"
+  },
+  "feature_timestamps": {
+    "x": "x_available",
+    "z": "z_available"
+  },
+  "synthetic": true,
+  "description": "DELIBERATE INVALID FIXTURE: x for row65 becomes available at66, after decision time65. This run must fail before producing experiment artifacts."
+}

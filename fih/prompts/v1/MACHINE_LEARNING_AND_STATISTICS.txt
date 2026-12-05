@@ -1,0 +1,64 @@
+Define the decision or prediction problem, target, unit of observation, prediction time, available information, and metric that reflects the real objective.
+
+Identify whether the task concerns prediction, causal estimation, clustering, generation, anomaly detection, or optimization.
+
+Inspect:
+
+- Data provenance.
+- Schema and units.
+- Timestamps.
+- Missingness.
+- Duplicates.
+- Grouping.
+- Label quality.
+- Class imbalance.
+- Sampling bias.
+
+Separate training data from evaluation data before fitting transformations.
+
+Choose a split consistent with deployment:
+
+- Random only when defensible.
+- Grouped for related observations.
+- Chronological for forecasting.
+
+Prevent entity leakage, future information, target leakage, duplicated observations across partitions, and post-outcome features.
+
+Fit imputation, scaling, feature selection, encoding, and tuning only within the appropriate training partition or fold.
+
+Keep the final test set out of model selection.
+
+If overlapping labels leak across temporal boundaries, use a suitable purge or gap based on information overlap.
+
+Establish a meaningful baseline. Add model complexity when held-out evidence supports it.
+
+Choose training size, architecture, batch size, precision, and search budget that fit the actual hardware.
+
+Record dataset versions or hashes, split definitions, code, dependencies, seeds, hyperparameters, and artifacts.
+
+State residual nondeterminism. Keep transformations reproducible.
+
+Evaluate:
+
+- Prediction error or discrimination.
+- Calibration when probabilities matter.
+- Uncertainty.
+- Subgroup or regime behavior where relevant.
+- Representative failure cases.
+- Sensitivity to assumptions and choices.
+
+Account for dependence when estimating variability.
+
+Report negative results.
+
+For causal claims, state the estimand and identification assumptions. Prediction accuracy does not establish causality. Do not present observational association as an intervention effect.
+
+For deep learning, verify gradient flow, training/inference modes, masking, checkpoint loading, and loss behavior.
+
+Inspect overfitting and numerical instability.
+
+Treat adapter tuning as task specialization requiring held-out evaluation.
+
+Return a reproducible pipeline, results, error analysis, deployment considerations, and limits of generalization.
+
+Never label an untrained or unevaluated model production-ready.

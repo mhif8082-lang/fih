@@ -1,0 +1,11 @@
+{
+  "task": "integral",
+  "expression": "x*exp(x)",
+  "variable": "x",
+  "bounds": [
+    0,
+    2
+  ],
+  "synthetic": true,
+  "description": "Analytic fixture: integral from 0 to 2 is exp(2)+1. Check by differentiation and independent SciPy quadrature."
+}

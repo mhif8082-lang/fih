@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "budget_bytes": 2000000000,
+  "sources": [
+    {
+      "id": "owasp-cheatsheets",
+      "repo": "OWASP/CheatSheetSeries",
+      "ref": "master",
+      "paths": [
+        "cheatsheets/"
+      ],
+      "licenses": [
+        "LICENSE.md"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "edition": "maintained guidance"
+    },
+    {
+      "id": "rust-book",
+      "repo": "rust-lang/book",
+      "ref": "main",
+      "paths": [
+        "src/"
+      ],
+      "licenses": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "COPYRIGHT"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "edition": "development documentation"
+    },
+    {
+      "id": "rust-reference",
+      "repo": "rust-lang/reference",
+      "ref": "master",
+      "paths": [
+        "src/"
+      ],
+      "licenses": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "edition": "development documentation"
+    },
+    {
+      "id": "python-314",
+      "repo": "python/cpython",
+      "ref": "3.14",
+      "paths": [
+        "Doc/"
+      ],
+      "licenses": [
+        "LICENSE"
+      ],
+      "license": "PSF-2.0 and incorporated notices",
+      "edition": "Python 3.14 maintenance documentation; local Python is 3.12"
+    },
+    {
+      "id": "numpy",
+      "repo": "numpy/numpy",
+      "ref": "main",
+      "paths": [
+        "doc/source/"
+      ],
+      "licenses": [
+        "LICENSE.txt"
+      ],
+      "license": "BSD-3-Clause and incorporated notices",
+      "edition": "development documentation; check installed version"
+    },
+    {
+      "id": "scipy",
+      "repo": "scipy/scipy",
+      "ref": "main",
+      "paths": [
+        "doc/source/"
+      ],
+      "licenses": [
+        "LICENSE.txt",
+        "LICENSES_bundled.txt"
+      ],
+      "license": "BSD-3-Clause and incorporated notices",
+      "edition": "development documentation; check installed version"
+    },
+    {
+      "id": "scikit-learn",
+      "repo": "scikit-learn/scikit-learn",
+      "ref": "main",
+      "paths": [
+        "doc/"
+      ],
+      "licenses": [
+        "COPYING"
+      ],
+      "license": "BSD-3-Clause",
+      "edition": "development documentation; check installed version"
+    },
+    {
+      "id": "cisa-kev",
+      "repo": "cisagov/kev-data",
+      "ref": "develop",
+      "paths": [
+        "known_exploited_vulnerabilities.json"
+      ],
+      "licenses": [
+        "LICENSE"
+      ],
+      "license": "US government work; see retained LICENSE",
+      "edition": "dated known-exploited-vulnerability catalog; not an exhaustive CVE database"
+    }
+  ]
+}

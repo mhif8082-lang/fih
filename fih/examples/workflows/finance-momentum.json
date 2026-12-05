@@ -1,0 +1,15 @@
+{
+  "dataset": "finance-synthetic.csv",
+  "strategy": "momentum",
+  "lookback": 5,
+  "initial_cash": 10000,
+  "fee_bps": 5,
+  "slippage_bps": 10,
+  "heldout_start": "2025-03-27",
+  "annualization": 252,
+  "currency": "USD",
+  "price_basis": "raw_no_corporate_actions",
+  "variant_id": "synthetic-prespecified-v1",
+  "synthetic": true,
+  "description": "Entirely invented 80-weekday OHLC fixture. Fixed5-bar close momentum, next observed open fills,5bps commission and10bps adverse slippage, final20 observations held out. Calendar excludes weekends but does not model exchange holidays."
+}

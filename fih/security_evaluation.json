@@ -1,0 +1,59 @@
+{
+  "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7": {
+    "model": "forge-qwen35-4b:latest",
+    "variants": {
+      "native": {
+        "correct": 2,
+        "tasks": 3
+      },
+      "core": {
+        "correct": 2,
+        "tasks": 3
+      },
+      "security": {
+        "correct": 2,
+        "tasks": 3
+      }
+    },
+    "scope": "Three held-out classification tasks; one observation each; no general cybersecurity proficiency claim",
+    "evidence": "docs/forge/evidence/security-prompt-evaluation.json"
+  },
+  "4df37ad7928b5a3cb43d3340f092d2f8886150e23698682373a96f8bd684e905": {
+    "model": "forge-candid-reasoning-4b:latest",
+    "variants": {
+      "native": {
+        "correct": 2,
+        "tasks": 3
+      },
+      "core": {
+        "correct": 1,
+        "tasks": 3
+      },
+      "security": {
+        "correct": 1,
+        "tasks": 3
+      }
+    },
+    "scope": "Three held-out classification tasks; one observation each; no general cybersecurity proficiency claim",
+    "evidence": "docs/forge/evidence/security-prompt-evaluation.json"
+  },
+  "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b": {
+    "model": "forge-gemma4-12b:latest",
+    "variants": {
+      "native": {
+        "correct": 2,
+        "tasks": 3
+      },
+      "core": {
+        "correct": 3,
+        "tasks": 3
+      },
+      "security": {
+        "correct": 3,
+        "tasks": 3
+      }
+    },
+    "scope": "Three held-out classification tasks; one observation each; no general cybersecurity proficiency claim",
+    "evidence": "docs/forge/evidence/security-prompt-evaluation.json"
+  }
+}

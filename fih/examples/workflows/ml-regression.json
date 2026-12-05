@@ -1,0 +1,27 @@
+{
+  "dataset": "ml-synthetic.csv",
+  "task": "regression",
+  "target": "y",
+  "features": [
+    "x",
+    "z"
+  ],
+  "row_id": "row",
+  "split": "chronological",
+  "timestamp": "decision_time",
+  "seed": 13,
+  "alphas": [
+    0.001,
+    1.0
+  ],
+  "feature_availability": {
+    "x": "at_prediction",
+    "z": "at_prediction"
+  },
+  "feature_timestamps": {
+    "x": "x_available",
+    "z": "z_available"
+  },
+  "synthetic": true,
+  "description": "Synthetic linear response y=2*x+3*z+7; 48/16/16 chronological train/validation/test rows. Publication timestamps are checked before fitting."
+}

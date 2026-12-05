@@ -1,0 +1,119 @@
+/* fih motion layer: greyscale palette and animation, loaded after styles.css.
+   Every animation stops under prefers-reduced-motion or when motion is off (Alt+M). */
+:root{
+  --canvas:#0a0a0b;--sidebar:#080809;--panel:#111113;--panel-raised:#18181b;--hover:#202024;
+  --line:#26262b;--line-soft:#1b1b1f;--text:#ececee;--muted:#9a9aa2;--faint:#6e6e76;
+  --blue:#d6d6da;--amber:#d8c79a;--green:#a9c7a9;--red:#e09a9a;
+  --glow:rgba(255,255,255,.08);--glow-strong:rgba(255,255,255,.22);--ease:cubic-bezier(.2,.8,.2,1);
+}
+html,body{background:var(--canvas)}
+body{color:var(--text)}
+
+/* Ambient field canvas sits behind everything */
+#fih-field{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42;transition:opacity .8s var(--ease)}
+.app-shell{position:relative;z-index:1;background:transparent}
+.sidebar,.inspector{background:rgba(8,8,9,.78);backdrop-filter:blur(14px) saturate(1.1)}
+.workspace{background:transparent}
+.topbar{background:linear-gradient(180deg,rgba(10,10,11,.92),rgba(10,10,11,.55));backdrop-filter:blur(10px)}
+
+/* Brand: animated mark */
+.brand-mark{filter:drop-shadow(0 0 0 transparent);transform-origin:50% 55%;animation:fih-float 6s var(--ease) infinite}
+.brand-mark path:nth-child(1){animation:fih-breathe 3.2s ease-in-out infinite}
+.brand-mark path:nth-child(2){animation:fih-breathe 3.2s ease-in-out .5s infinite}
+.brand span{background:linear-gradient(90deg,#fff 0%,#9a9aa2 35%,#fff 50%,#9a9aa2 65%,#fff 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:fih-sheen 7s linear infinite}
+.brand span small{-webkit-text-fill-color:var(--faint);color:var(--faint)}
+body.fih-busy .brand-mark{animation:fih-float 1.4s var(--ease) infinite,fih-pulse-glow 1.4s ease-in-out infinite}
+
+/* Welcome hero */
+.welcome{position:relative;animation:fih-rise .9s var(--ease) both}
+.welcome-symbol{animation:fih-orbit 9s ease-in-out infinite,fih-pulse-glow 4.5s ease-in-out infinite;filter:grayscale(1) brightness(1.4)}
+.welcome h2{background:linear-gradient(100deg,#fff 0%,#fff 40%,#8a8a92 50%,#fff 60%,#fff 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:fih-sheen 6s linear infinite,fih-rise .9s var(--ease) .08s both}
+.welcome p{animation:fih-rise .9s var(--ease) .16s both}
+.welcome .chip,.cards-grid>*{animation:fih-rise .7s var(--ease) both}
+.cards-grid>*:nth-child(2){animation-delay:.06s}.cards-grid>*:nth-child(3){animation-delay:.12s}.cards-grid>*:nth-child(4){animation-delay:.18s}
+.chip,.cards-grid>*{transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease)}
+.chip:hover,.cards-grid>*:hover{transform:translateY(-3px);border-color:#4a4a52;box-shadow:0 10px 30px -12px rgba(255,255,255,.18)}
+
+/* Messages enter, assistant streams with a live edge */
+.message.fih-enter{animation:fih-message-in .55s var(--ease) both}
+.message .message-body{transition:background .4s var(--ease)}
+.streaming-cursor::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.15em;
+  background:linear-gradient(180deg,#fff,#9a9aa2);border-radius:2px;animation:fih-caret .9s steps(1) infinite;box-shadow:0 0 12px var(--glow-strong)}
+.message.fih-live .message-body{background:linear-gradient(90deg,transparent,rgba(255,255,255,.035),transparent);background-size:200% 100%;animation:fih-scan 2.2s linear infinite}
+.thinking{position:relative;overflow:hidden;border-color:#2c2c32 !important}
+.thinking::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.07) 50%,transparent 80%);
+  background-size:220% 100%;animation:fih-scan 1.8s linear infinite;pointer-events:none}
+
+/* Composer glows while focused and while generating */
+.composer{transition:box-shadow .45s var(--ease),border-color .45s var(--ease)}
+.composer:focus-within{border-color:#5a5a62 !important;box-shadow:0 0 0 1px #3a3a40,0 18px 60px -20px rgba(255,255,255,.22)}
+body.fih-busy .composer{animation:fih-breathe-ring 1.6s ease-in-out infinite}
+.send-button{position:relative;overflow:hidden;background:#f2f2f4 !important;color:#0a0a0b !important;transition:transform .2s var(--ease),box-shadow .3s var(--ease)}
+.send-button:hover{transform:translateY(-1px) scale(1.03);box-shadow:0 8px 28px -8px rgba(255,255,255,.45)}
+.send-button:active{transform:scale(.96)}
+.send-button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%)}
+.send-button:hover::after{animation:fih-swipe .9s var(--ease)}
+.fih-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:fih-ripple .6s var(--ease) forwards;pointer-events:none}
+
+/* Surfaces respond to the pointer with a soft spotlight */
+.fih-spot{position:relative}
+.fih-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 45%)}
+.fih-spot:hover::before{opacity:1}
+
+/* Live status dots and meters */
+.status-dot{position:relative}
+.status-dot:not(.offline)::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;opacity:.6;animation:fih-ping 2.4s var(--ease) infinite}
+.resource-meters [style*="width"]{transition:width .9s var(--ease)}
+
+/* View changes cross-fade */
+#view.fih-swap{animation:fih-view .45s var(--ease)}
+.conversation-list>*{animation:fih-slide .45s var(--ease) both}
+.conversation-list>*:nth-child(n+2){animation-delay:.03s}.conversation-list>*:nth-child(n+4){animation-delay:.06s}.conversation-list>*:nth-child(n+8){animation-delay:.09s}
+
+/* Boot overlay */
+#fih-boot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#050506;transition:opacity .7s var(--ease),visibility .7s}
+#fih-boot.done{opacity:0;visibility:hidden}
+#fih-boot svg{width:120px;height:132px;overflow:visible}
+#fih-boot path{fill:none;stroke:#f2f2f4;stroke-width:1.2;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:140;animation:fih-draw 1.1s var(--ease) forwards}
+#fih-boot path:nth-child(2){animation-delay:.18s}#fih-boot path:nth-child(3){animation-delay:.36s}
+#fih-boot .word{margin-top:18px;font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.6em;color:#9a9aa2;text-align:center;opacity:0;animation:fih-rise .8s var(--ease) .7s forwards}
+
+/* Motion toggle hint */
+#fih-motion-toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);z-index:60;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(17,17,19,.92);color:var(--text);font-size:12.5px;opacity:0;transition:all .35s var(--ease);pointer-events:none}
+#fih-motion-toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes fih-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-3deg)}}
+@keyframes fih-breathe{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes fih-pulse-glow{0%,100%{filter:drop-shadow(0 0 0 rgba(255,255,255,0))}50%{filter:drop-shadow(0 0 10px rgba(255,255,255,.55))}}
+@keyframes fih-sheen{from{background-position:100% 0}to{background-position:-200% 0}}
+@keyframes fih-rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fih-orbit{0%,100%{transform:translateY(0) rotate(0) scale(1)}33%{transform:translateY(-6px) rotate(4deg) scale(1.03)}66%{transform:translateY(3px) rotate(-3deg) scale(.99)}}
+@keyframes fih-message-in{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fih-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes fih-scan{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes fih-breathe-ring{0%,100%{box-shadow:0 0 0 1px #2a2a30,0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 1px #4a4a52,0 0 40px -6px rgba(255,255,255,.28)}}
+@keyframes fih-swipe{to{transform:translateX(120%)}}
+@keyframes fih-ripple{to{transform:scale(4);opacity:0}}
+@keyframes fih-ping{0%{transform:scale(.6);opacity:.7}80%,100%{transform:scale(2.2);opacity:0}}
+@keyframes fih-view{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fih-slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes fih-draw{to{stroke-dashoffset:0}}
+
+body.fih-still *,body.fih-still *::before,body.fih-still *::after{animation:none !important;transition:none !important}
+body.fih-still #fih-field{opacity:0}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  #fih-field{display:none}
+  #fih-boot{display:none}
+}
+
+/* Accent is white; amber is kept only for real warnings (hot meters, amber tags) */
+.brand-mark,.welcome-symbol,.avatar.assistant,.nav-item.active .icon{color:#f2f2f4}
+.nav-item.active{box-shadow:inset 2px 0 #f2f2f4}
+.forge-dot{background:#f2f2f4}
+.primary-button{background:#f2f2f4;border-color:#f2f2f4;color:#0a0a0b}
+.primary-button:hover{background:#fff;box-shadow:0 8px 26px -10px rgba(255,255,255,.5)}

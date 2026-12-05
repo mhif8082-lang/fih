@@ -1,0 +1,17 @@
+{
+  "runtime": "ollama",
+  "runtime_version": "0.40.1",
+  "models": {
+    "aa893baceaaed84be4925b9f78fcc58db6c55ac1612f6c02ffefd0187ac31ad6": {
+      "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "vram_bytes": 6442450944,
+      "max_context": 8192,
+      "native_host_bytes": 6213803240,
+      "native_gpu_bytes": 5580364185,
+      "max_threads": 8,
+      "max_batch": 128,
+      "evidence": "docs/forge/terminal/gpt-oss-q4-tools.json",
+      "limitations": "Measured native allocation plus conservative1.25GiB host overhead and2GiB available headroom. Cold paging observed. Not an isolated RSS measurement or a universal hardware fit."
+    }
+  }
+}

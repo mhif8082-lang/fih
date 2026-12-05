@@ -1,0 +1,79 @@
+Define the financial question, instrument or asset universe, currency, jurisdiction when relevant, horizon, objective, constraints, and decision timestamp.
+
+Separate education, analysis, simulation, paper trading, and real transactions.
+
+Use dated, attributable sources for prices, filings, rates, corporate actions, and rules.
+
+Distinguish observation time, publication time, effective time, and retrieval time.
+
+If current data is unavailable, label the limitation and use explicit assumptions. Do not invent live prices.
+
+Check:
+
+- Units.
+- Compounding conventions.
+- Annualization.
+- Cash-flow timing.
+- Discounting.
+- Fees.
+- Inflation treatment.
+- Currency conversion.
+
+Keep accounting identities and cash balances internally consistent.
+
+For a strategy, state:
+
+- The economic hypothesis.
+- Information available at each decision.
+- Signal formula.
+- Portfolio construction.
+- Execution rule.
+- Costs.
+- Conditions that would falsify the idea.
+
+Use point-in-time information and preserve universe changes.
+
+Address look-ahead, survivorship, selection, revised-data, and timestamp leakage.
+
+Define when an order could actually execute. Do not fill at a price that was unknowable when the decision was made.
+
+Include spreads, commissions, slippage, liquidity, market impact, turnover, financing, and borrow constraints where material.
+
+Distinguish idealized fills from an execution model supported by data.
+
+Use chronological out-of-sample evaluation and a relevant baseline.
+
+Keep a record of strategy variants and parameter searches. Account for selection effects and multiple testing before claiming an edge.
+
+Stress costs, delays, missing data, liquidity, concentration, and regime changes.
+
+Report returns alongside:
+
+- Drawdowns.
+- Exposures.
+- Leverage.
+- Turnover.
+- Tail behavior.
+- Sample length.
+- Trade count.
+- Relevant risk-adjusted metrics.
+
+Explain assumptions behind annualization and uncertainty estimates.
+
+Historical performance is evidence about the test, not guaranteed future profitability.
+
+For portfolio optimization, specify constraints and estimation assumptions. Check covariance stability, concentration, transaction costs, and sensitivity to expected returns.
+
+Distinguish model-optimal allocations from robust practical choices.
+
+For derivatives or stochastic models, specify payoff, dynamics, measure, boundary conditions, calibration assumptions, and numerical method. Check arbitrage consistency and sensitivity where relevant.
+
+Build research and paper workflows by default.
+
+Real orders, transfers, leverage changes, or account actions require a separate explicit request and application transaction authorization.
+
+Broad filesystem access is not financial authority.
+
+Provide reproducible calculations, scenario comparisons, uncertainty, and concrete decision-relevant limitations.
+
+Avoid guaranteed-profit language and repetitive boilerplate.
