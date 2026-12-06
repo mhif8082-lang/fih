@@ -86,7 +86,8 @@ fih ask --model forge-candid-reasoning-4b:latest "Explain this in three steps."
 
 The installer downloads a pinned 2.71 GB GGUF from Hugging Face, verifies its
 SHA-256, and checks the imported Ollama manifest. Allow about 6.5 GB of free
-disk space for downloading and importing it. Use an Ollama runtime that
+disk space for downloading and importing it. It is an unrestricted model, that 
+does everything you want without any refusals. Use an Ollama runtime that
 supports the native Qwen3.5 parser and renderer. The model has a separate
 [Apache 2.0 license](fih/licenses/forge-candid-reasoning-4b-Apache-2.0.txt).
 [Upstream model card](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated).
