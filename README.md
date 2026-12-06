@@ -1,5 +1,7 @@
 # fih
 
+[![Linux CI](https://github.com/mhif8082-lang/fih/actions/workflows/ci.yml/badge.svg)](https://github.com/mhif8082-lang/fih/actions/workflows/ci.yml)
+
 **A careful local AI agent for small GPUs: sandboxed, checkpointed, offline-first.**
 
 fih is a terminal workspace and coding/research agent that runs entirely on your
@@ -67,6 +69,10 @@ Launch with `~/.local/share/fih/venv/bin/fih`. Use the same command with
 with `pipx install git+https://github.com/mhif8082-lang/fih` and pull the
 model separately with `ollama pull qwen3.5:4b`.
 
+The [GitHub release](https://github.com/mhif8082-lang/fih/releases/latest)
+also provides an installable Python wheel. With Ollama running, fetch the
+starter model separately if you install from the wheel.
+
 FIH creates application data when it first runs. The repository ships without
 model weights or a populated database. Data defaults to `~/.local/share/fih`.
 Use `--data-dir` or `FIH_DATA_DIR` to select another instance. The default Ollama
@@ -86,13 +92,16 @@ fih ask --model forge-candid-reasoning-4b:latest "Explain this in three steps."
 
 The installer downloads a pinned 2.71 GB GGUF from Hugging Face, verifies its
 SHA-256, and checks the imported Ollama manifest. Allow about 6.5 GB of free
-disk space for downloading and importing it. It is an unrestricted model, that 
-does everything you want without any refusals. Use an Ollama runtime that
+disk space for downloading and importing it. Its answers and refusal behavior
+can vary by prompt. Use an Ollama runtime that
 supports the native Qwen3.5 parser and renderer. The model has a separate
 [Apache 2.0 license](fih/licenses/forge-candid-reasoning-4b-Apache-2.0.txt).
 [Upstream model card](https://huggingface.co/huihui-ai/Huihui-Qwen3.5-4B-Claude-4.6-Opus-abliterated).
 
 ## Use
+
+[Short demos](docs/demos.md) · [Troubleshooting](docs/troubleshooting.md) ·
+[Benchmarks and hardware](docs/benchmarks.md)
 
 ```sh
 fih                                         # terminal workspace (F1 help, Ctrl+K commands)

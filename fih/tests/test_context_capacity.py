@@ -108,7 +108,7 @@ def test_capacity_respects_vram_used_by_other_applications():
 
 
 @pytest.mark.asyncio
-async def test_context_selection_persists_and_reaches_provider(tmp_path):
+async def test_context_selection_persists_and_reaches_provider(tmp_path, stable_inference_resources):
     from fih.agent import Agent
     from fih.storage import Store
     from fih.console import command
@@ -272,7 +272,7 @@ def test_api_context_error_preserves_structured_accounting(tmp_path):
         assert not p.payloads
 
 
-def test_api_explicit_context_reaches_actual_provider_payload(tmp_path):
+def test_api_explicit_context_reaches_actual_provider_payload(tmp_path, stable_inference_resources):
     from fastapi.testclient import TestClient
     from fih.app import create_app
     from fih.tests.test_agent import Provider

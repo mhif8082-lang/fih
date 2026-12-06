@@ -333,11 +333,17 @@ async def test_context_picker_persists_and_busy_change_is_reverted(tmp_path):
         picker = app.query_one("#context-window", Select)
         assert picker.value == "auto"
         picker.value = "32768"
-        await pilot.pause(0.15)
+        for _ in range(80):
+            await pilot.pause(0.05)
+            if app.agent.context_budget()["requested"] == 32768:
+                break
         assert app.agent.context_budget()["requested"] == 32768
         app.running = True
         picker.value = "65536"
-        await pilot.pause(0.15)
+        for _ in range(80):
+            await pilot.pause(0.05)
+            if picker.value == "32768":
+                break
         assert picker.value == "32768"
         assert app.agent.context_budget()["requested"] == 32768
         app.running = False

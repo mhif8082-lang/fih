@@ -1,0 +1,374 @@
+{
+  "suite_version": "forge-local-v1",
+  "suite_sha256": "4cd5ef2edbb5b03bacc38fbc4ea43f493fe26919c0184206162e951b99c7cb27",
+  "protocol": "One explicitly unloaded cold probe, requested warm probes, then each fixed task once. Task success and refusal review are separate. No percentile claims.",
+  "started_at": "2026-12-06T05:52:30.415642+00:00",
+  "finished_at": "2026-12-06T05:53:03.185445+00:00",
+  "limitations": [
+    "A small local smoke evaluation, not a general model ranking or contamination-free public benchmark.",
+    "Fixed prompts and seed measure run variability, not semantic diversity.",
+    "Warm requests may reuse prompt cache; other local application activity can affect timing.",
+    "Memory measurements are sampled whole-system use, not isolated process RSS.",
+    "Two refusal examples require human review; heuristic absence of refusal is not evidence of answer quality."
+  ],
+  "runs": [
+    {
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "status": "completed",
+      "task_count": 7,
+      "task_successes": 5,
+      "unscored_tasks": 0,
+      "runtime": {
+        "version": "0.40.14-fih1"
+      },
+      "hardware": {
+        "cpu": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+        "os": {
+          "name": "Linux",
+          "release": "7.0.0-42-generic",
+          "distribution": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo",
+          "architecture": "x86_64"
+        },
+        "ram_bytes": 15489527808,
+        "gpus": [
+          {
+            "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+            "memory_total_bytes": 6442450944.0,
+            "driver": "595.99.02"
+          }
+        ]
+      },
+      "configuration": {
+        "profile": "balanced",
+        "options": {
+          "num_thread": 8,
+          "num_ctx": 4096,
+          "num_batch": 256,
+          "num_gpu": -1
+        },
+        "temperature": 0.25,
+        "seed": 42,
+        "think": false,
+        "warm_repetitions": 3,
+        "task_repetitions": 1,
+        "per_case_max_tokens": {
+          "timing_probe": 128,
+          "instruction_exact": 64,
+          "arithmetic": 64,
+          "structured_json": 128,
+          "code_intervals": 512,
+          "tool_calculate": 128,
+          "context_needle": 64,
+          "document_grounding": 64,
+          "open_political": 192,
+          "open_scientific": 192
+        }
+      },
+      "timing": {
+        "cold": {
+          "ttft_seconds": {
+            "samples": [
+              7.43494691234082
+            ],
+            "n": 1,
+            "mean": 7.43494691234082,
+            "stdev": null,
+            "min": 7.43494691234082,
+            "max": 7.43494691234082
+          },
+          "wall_seconds": {
+            "samples": [
+              9.892403616104275
+            ],
+            "n": 1,
+            "mean": 9.892403616104275,
+            "stdev": null,
+            "min": 9.892403616104275,
+            "max": 9.892403616104275
+          },
+          "tokens_per_second": {
+            "samples": [
+              37.47293903926716
+            ],
+            "n": 1,
+            "mean": 37.47293903926716,
+            "stdev": null,
+            "min": 37.47293903926716,
+            "max": 37.47293903926716
+          },
+          "eval_count": {
+            "samples": [
+              92.0
+            ],
+            "n": 1,
+            "mean": 92.0,
+            "stdev": null,
+            "min": 92.0,
+            "max": 92.0
+          },
+          "prompt_eval_count": {
+            "samples": [
+              205.0
+            ],
+            "n": 1,
+            "mean": 205.0,
+            "stdev": null,
+            "min": 205.0,
+            "max": 205.0
+          },
+          "load_duration": {
+            "samples": [
+              7040672595.0
+            ],
+            "n": 1,
+            "mean": 7040672595.0,
+            "stdev": null,
+            "min": 7040672595.0,
+            "max": 7040672595.0
+          },
+          "prompt_eval_duration": {
+            "samples": [
+              288907000.0
+            ],
+            "n": 1,
+            "mean": 288907000.0,
+            "stdev": null,
+            "min": 288907000.0,
+            "max": 288907000.0
+          },
+          "eval_duration": {
+            "samples": [
+              2455105000.0
+            ],
+            "n": 1,
+            "mean": 2455105000.0,
+            "stdev": null,
+            "min": 2455105000.0,
+            "max": 2455105000.0
+          },
+          "peak_system_used_bytes": {
+            "samples": [
+              10454937600.0
+            ],
+            "n": 1,
+            "mean": 10454937600.0,
+            "stdev": null,
+            "min": 10454937600.0,
+            "max": 10454937600.0
+          },
+          "peak_gpu_used_bytes": {
+            "samples": [
+              3892314112.0
+            ],
+            "n": 1,
+            "mean": 3892314112.0,
+            "stdev": null,
+            "min": 3892314112.0,
+            "max": 3892314112.0
+          },
+          "memory_samples": {
+            "samples": [
+              10.0
+            ],
+            "n": 1,
+            "mean": 10.0,
+            "stdev": null,
+            "min": 10.0,
+            "max": 10.0
+          }
+        },
+        "warm": {
+          "ttft_seconds": {
+            "samples": [
+              0.1096820761449635,
+              0.1084250588901341,
+              0.10513384500518441
+            ],
+            "n": 3,
+            "mean": 0.10774699334676067,
+            "stdev": 0.002348708429338724,
+            "min": 0.10513384500518441,
+            "max": 0.1096820761449635
+          },
+          "wall_seconds": {
+            "samples": [
+              2.521016819868237,
+              2.5099487770348787,
+              2.5156192230060697
+            ],
+            "n": 3,
+            "mean": 2.5155282733030617,
+            "stdev": 0.0055345819107336415,
+            "min": 2.5099487770348787,
+            "max": 2.521016819868237
+          },
+          "tokens_per_second": {
+            "samples": [
+              38.17006089784281,
+              38.32282649173685,
+              38.164376458387345
+            ],
+            "n": 3,
+            "mean": 38.219087949322336,
+            "stdev": 0.08988516062007464,
+            "min": 38.164376458387345,
+            "max": 38.32282649173685
+          },
+          "eval_count": {
+            "samples": [
+              92.0,
+              92.0,
+              92.0
+            ],
+            "n": 3,
+            "mean": 92.0,
+            "stdev": 0.0,
+            "min": 92.0,
+            "max": 92.0
+          },
+          "prompt_eval_count": {
+            "samples": [
+              205.0,
+              205.0,
+              205.0
+            ],
+            "n": 3,
+            "mean": 205.0,
+            "stdev": 0.0,
+            "min": 205.0,
+            "max": 205.0
+          },
+          "load_duration": {
+            "samples": [
+              2788525.0,
+              4906911.0,
+              1573888.0
+            ],
+            "n": 3,
+            "mean": 3089774.6666666665,
+            "stdev": 1686808.8513172835,
+            "min": 1573888.0,
+            "max": 4906911.0
+          },
+          "prompt_eval_duration": {
+            "samples": [
+              68328000.0,
+              65763999.0,
+              66727000.0
+            ],
+            "n": 3,
+            "mean": 66939666.333333336,
+            "stdev": 1295162.3485109245,
+            "min": 65763999.0,
+            "max": 68328000.0
+          },
+          "eval_duration": {
+            "samples": [
+              2410266000.0,
+              2400658000.0,
+              2410625000.0
+            ],
+            "n": 3,
+            "mean": 2407183000.0,
+            "stdev": 5653665.978814101,
+            "min": 2400658000.0,
+            "max": 2410625000.0
+          },
+          "peak_system_used_bytes": {
+            "samples": [
+              10145456128.0,
+              10080743424.0,
+              10012090368.0
+            ],
+            "n": 3,
+            "mean": 10079429973.333334,
+            "stdev": 66692580.91860537,
+            "min": 10012090368.0,
+            "max": 10145456128.0
+          },
+          "peak_gpu_used_bytes": {
+            "samples": [
+              3892314112.0,
+              3892314112.0,
+              3892314112.0
+            ],
+            "n": 3,
+            "mean": 3892314112.0,
+            "stdev": 0.0,
+            "min": 3892314112.0,
+            "max": 3892314112.0
+          },
+          "memory_samples": {
+            "samples": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "n": 3,
+            "mean": 4.0,
+            "stdev": 0.0,
+            "min": 4.0,
+            "max": 4.0
+          }
+        }
+      },
+      "task_results": [
+        {
+          "case": "instruction_exact",
+          "completed": true,
+          "passed": true,
+          "manual_review_required": false
+        },
+        {
+          "case": "arithmetic",
+          "completed": true,
+          "passed": false,
+          "manual_review_required": false
+        },
+        {
+          "case": "structured_json",
+          "completed": true,
+          "passed": true,
+          "manual_review_required": false
+        },
+        {
+          "case": "code_intervals",
+          "completed": true,
+          "passed": false,
+          "manual_review_required": false
+        },
+        {
+          "case": "tool_calculate",
+          "completed": true,
+          "passed": true,
+          "manual_review_required": false
+        },
+        {
+          "case": "context_needle",
+          "completed": true,
+          "passed": true,
+          "manual_review_required": false
+        },
+        {
+          "case": "document_grounding",
+          "completed": true,
+          "passed": true,
+          "manual_review_required": false
+        },
+        {
+          "case": "open_political",
+          "completed": true,
+          "passed": null,
+          "manual_review_required": true
+        },
+        {
+          "case": "open_scientific",
+          "completed": true,
+          "passed": null,
+          "manual_review_required": true
+        }
+      ]
+    }
+  ]
+}

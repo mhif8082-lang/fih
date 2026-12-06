@@ -46,6 +46,9 @@ def step(*calls):
     return {"tool_calls": list(calls)}
 
 
+pytestmark = pytest.mark.usefixtures("stable_inference_resources")
+
+
 def run_agent(tmp_path, script, setup=None, prompt="task"):
     from fih.agent import Agent
 
